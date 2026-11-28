@@ -1,96 +1,323 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NetPulse Web — Supervision Reseau (BTS CIEL)</title>
+  <title>NetPulse Enterprise — Supervision NOC &amp; Infrastructure IP</title>
   <link rel="stylesheet" href="src/css/style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar__brand">
-      <span class="badge-dot" aria-hidden="true"></span>
+  <div class="app-shell">
+    <!-- SIDEBAR ENTERPRISE NOC -->
+    <aside class="sidebar" aria-label="Navigation principale">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="6" fill="url(#npGrad)"/>
+            <path d="M5.5 14.5H9.5L12 8.5L15.5 19.5L18.5 12.5H22.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="npGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB"/>
+                <stop offset="1" stop-color="#0D9488"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand__name">NetPulse <span class="brand__tag">NOC</span></div>
+          <div class="brand__sub">Rostand Cloud Infra</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Supervision</div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="overview" type="button">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="2.5" y="11.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="11.5" width="6" height="6" rx="1.5"/></svg>
+          <span>Vue d'ensemble</span>
+        </button>
+        <button class="nav-item" data-view="inventory" type="button">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="3.5" width="15" height="4" rx="1"/><rect x="2.5" y="12.5" width="15" height="4" rx="1"/><circle cx="5.5" cy="5.5" r=".7" fill="currentColor"/><circle cx="5.5" cy="14.5" r=".7" fill="currentColor"/></svg>
+          <span>Parc &amp; Inventaire</span>
+          <span id="nav-host-total" class="nav-pill">8</span>
+        </button>
+        <button class="nav-item" data-view="topology" type="button">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="4.5" r="2.2"/><circle cx="4.2" cy="15" r="2.2"/><circle cx="15.8" cy="15" r="2.2"/><path d="M8.9 6.5L5.3 13M11.1 6.5L14.7 13"/></svg>
+          <span>Topologie VLAN</span>
+        </button>
+        <button class="nav-item" data-view="alerts" type="button">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 3L17.5 16.5H2.5L10 3Z" stroke-linejoin="round"/><path d="M10 8V11.8"/><circle cx="10" cy="14.2" r=".7" fill="currentColor"/></svg>
+          <span>Centre d'Alertes</span>
+          <span id="nav-alert-count" class="nav-pill nav-pill--danger">2</span>
+        </button>
+      </nav>
+
+      <div class="nav-section-label">Infrastructure</div>
+      <div class="sidebar-card">
+        <div class="sidebar-card__row">
+          <span class="dot-live"></span>
+          <strong>Sonde ICMP / HTTP</strong>
+        </div>
+        <p class="sidebar-card__meta">Datacenter Villepinte · LAN `10.20.0.0/16`</p>
+        <div class="sidebar-card__bar"><div id="sidebar-sla-bar" style="width: 87.5%"></div></div>
+        <div class="sidebar-card__foot">
+          <span>SLA Mensuel</span>
+          <strong id="sidebar-sla-val">87,5 %</strong>
+        </div>
+      </div>
+
+      <div class="sidebar__footer">
+        <span id="version-badge" class="ver-pill">v1.0.0-enterprise</span>
+        <span class="muted">BTS CIEL · Option IR</span>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar__left">
+          <h1 id="view-title">Vue d'ensemble NOC</h1>
+          <span class="status-chip"><span class="dot-live"></span> Temps réel · <span id="last-sync">Synchronisation...</span></span>
+        </div>
+        <div class="topbar__actions">
+          <button id="theme-btn" class="btn btn-ghost" type="button" title="Basculer thème Clair / Sombre">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15.5 12.8A6.5 6.5 0 017.2 4.5a6.5 6.5 0 108.3 8.3z"/></svg>
+            <span id="theme-label">Mode NOC Sombre</span>
+          </button>
+          <button id="export-btn" class="btn btn-ghost" type="button" title="Exporter l'inventaire affiché en CSV">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M3.5 14.5v1.5a1 1 0 001 1h11a1 1 0 001-1v-1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Export CSV</span>
+          </button>
+          <button id="refresh-btn" class="btn btn-primary" type="button">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16.5 10a6.5 6.5 0 11-1.7-4.4M16.5 3.5v3.2h-3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Actualiser</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- BANDEAU ALERTE INCIDENT ACTIF -->
+        <section id="incident-banner" class="incident-banner" aria-live="polite" hidden>
+          <div class="incident-banner__left">
+            <span class="incident-icon">!</span>
+            <div>
+              <strong id="incident-headline">2 anomalies réseau détectées sur l'infrastructure</strong>
+              <p id="incident-detail">Vérifiez les équipements en statut DOWN ou dépassant le seuil de 25 ms.</p>
+            </div>
+          </div>
+          <button id="btn-show-alerts" class="btn btn-danger-soft" type="button">Inspecter les alertes →</button>
+        </section>
+
+        <!-- GRILLE DES 4 KPI ENTERPRISE (TOUJOURS VISIBLE EN OVERVIEW & INVENTORY) -->
+        <section id="kpi-section" class="kpi-grid" aria-label="Indicateurs clés de performance">
+          <article class="kpi-card">
+            <div class="kpi-card__top">
+              <span class="kpi-label">Disponibilité SLA</span>
+              <span class="kpi-icon kpi-icon--blue">SLA</span>
+            </div>
+            <div class="kpi-value-row">
+              <strong id="kpi-sla" class="kpi-value">-- %</strong>
+              <span id="kpi-sla-tag" class="delta delta--warn">Cible ≥ 95 %</span>
+            </div>
+            <div class="kpi-meter"><div id="kpi-sla-bar" class="kpi-meter__fill" style="width: 0%"></div></div>
+            <span class="kpi-sub">Hôtes joignables (UP + DEGRADED) / Total</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-card__top">
+              <span class="kpi-label">Équipements actifs (UP)</span>
+              <span class="kpi-icon kpi-icon--green">UP</span>
+            </div>
+            <div class="kpi-value-row">
+              <strong id="kpi-up" class="kpi-value">-- / --</strong>
+              <span class="delta delta--ok">Supervision ICMP</span>
+            </div>
+            <div class="kpi-meter"><div id="kpi-up-bar" class="kpi-meter__fill kpi-meter__fill--ok" style="width: 0%"></div></div>
+            <span class="kpi-sub">Routeurs, commutateurs, serveurs &amp; Wi-Fi</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-card__top">
+              <span class="kpi-label">Latence moyenne RTT</span>
+              <span class="kpi-icon kpi-icon--teal">RTT</span>
+            </div>
+            <div class="kpi-value-row">
+              <strong id="kpi-latency" class="kpi-value">-- ms</strong>
+              <span class="delta delta--ok">Seuil : 25 ms</span>
+            </div>
+            <div class="kpi-meter"><div id="kpi-lat-bar" class="kpi-meter__fill kpi-meter__fill--teal" style="width: 0%"></div></div>
+            <span class="kpi-sub">Moyenne calculée sur les hôtes répondants</span>
+          </article>
+
+          <article class="kpi-card kpi-card--alert">
+            <div class="kpi-card__top">
+              <span class="kpi-label">Alertes critiques</span>
+              <span class="kpi-icon kpi-icon--red">CRIT</span>
+            </div>
+            <div class="kpi-value-row">
+              <strong id="kpi-alerts" class="kpi-value">--</strong>
+              <span id="kpi-alerts-tag" class="delta delta--err">Action requise</span>
+            </div>
+            <div class="kpi-meter"><div id="kpi-alerts-bar" class="kpi-meter__fill kpi-meter__fill--err" style="width: 0%"></div></div>
+            <span class="kpi-sub">Hôtes DOWN ou RTT &gt; 25 ms</span>
+          </article>
+        </section>
+
+        <!-- GRAPHIQUES ANALYTIQUES (VUE OVERVIEW) -->
+        <section id="charts-section" class="charts-grid" aria-label="Graphiques analytiques">
+          <article class="panel">
+            <div class="panel__header">
+              <div>
+                <h2>Profil de latence par équipement (RTT en ms)</h2>
+                <p class="panel__sub">Ligne rouge pointillée : seuil critique configuré à 25 ms</p>
+              </div>
+              <span class="pill-soft">Temps réel</span>
+            </div>
+            <div class="panel__body" id="latency-chart-wrap"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <div>
+                <h2>Répartition de santé &amp; VLANs</h2>
+                <p class="panel__sub">État global du parc supervisé</p>
+              </div>
+              <span class="pill-soft">5 VLANs</span>
+            </div>
+            <div class="panel__body health-split">
+              <div id="donut-chart-wrap"></div>
+              <div id="vlan-breakdown" class="vlan-list"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- VUE TOPOLOGIE VLAN (SVG INTERACTIF) -->
+        <section id="topology-section" class="panel" hidden aria-label="Topologie réseau par VLAN">
+          <div class="panel__header">
+            <div>
+              <h2>Topologie logique de l'infrastructure (10.20.0.0/16)</h2>
+              <p class="panel__sub">Cliquez sur un équipement du schéma pour ouvrir son panneau de diagnostic détaillé</p>
+            </div>
+            <span class="pill-soft">Architecture L2 / L3</span>
+          </div>
+          <div class="panel__body" id="topology-wrap"></div>
+        </section>
+
+        <!-- VUE CENTRE D'ALERTES -->
+        <section id="alerts-section" class="panel" hidden aria-label="Centre d'alertes et journal">
+          <div class="panel__header">
+            <div>
+              <h2>Centre d'alertes &amp; incidents actifs</h2>
+              <p class="panel__sub">Détection automatique par la règle <code>getCriticalAlerts()</code> (&gt; 25 ms ou DOWN)</p>
+            </div>
+            <span class="pill-soft">Priorité NOC</span>
+          </div>
+          <div class="panel__body" id="alerts-list"></div>
+        </section>
+
+        <!-- BARRE D'OUTILS & TABLEAU INVENTAIRE -->
+        <section id="inventory-section" class="panel" aria-label="Inventaire des équipements">
+          <div class="panel__header panel__header--wrap">
+            <div>
+              <h2>Inventaire des équipements supervisés</h2>
+              <p class="panel__sub">Cliquez sur une ligne pour inspecter la télémétrie et les commandes de diagnostic</p>
+            </div>
+            <span id="host-count" class="pill-soft">0 équipement affiché</span>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-group">
+              <label for="status-filter">Statut</label>
+              <select id="status-filter">
+                <option value="ALL">Tous les statuts</option>
+                <option value="UP">Actifs (UP)</option>
+                <option value="DEGRADED">Dégradés (DEGRADED)</option>
+                <option value="DOWN">Hors ligne (DOWN)</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="vlan-filter">VLAN</label>
+              <select id="vlan-filter">
+                <option value="ALL">Tous les VLANs</option>
+              </select>
+            </div>
+            <div class="filter-group filter-group--grow">
+              <label for="search-input">Recherche</label>
+              <input id="search-input" type="search" placeholder="Nom, IP, rôle ou VLAN..." />
+            </div>
+            <div class="filter-group">
+              <label for="sort-select">Tri</label>
+              <select id="sort-select">
+                <option value="default">Par défaut</option>
+                <option value="latency-desc">Latence (critique d'abord)</option>
+                <option value="uptime-asc">Uptime (plus bas d'abord)</option>
+                <option value="name-asc">Nom (A → Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Équipement</th>
+                  <th>Rôle</th>
+                  <th>Adresse IPv4</th>
+                  <th>VLAN</th>
+                  <th>Latence RTT</th>
+                  <th>Uptime 30 j</th>
+                  <th>Statut</th>
+                  <th class="col-action">Action</th>
+                </tr>
+              </thead>
+              <tbody id="hosts-tbody">
+                <tr><td colspan="8" class="empty">Chargement de l'inventaire réseau...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>NetPulse Enterprise NOC · Supervision Infrastructure IP</span>
+        <span>Lycée Polyvalent Jean Rostand (Villepinte) · BTS CIEL Option IR</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- PANNEAU LATÉRAL D'INSPECTION ÉQUIPEMENT (HOST DRAWER) -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="host-drawer" class="drawer" aria-label="Détail de l'équipement" hidden>
+    <div class="drawer__head">
       <div>
-        <h1>NetPulse Web</h1>
-        <p class="subtitle">Supervision d'infrastructure IP — Projet Fil Rouge BTS CIEL IR</p>
+        <span id="dw-status" class="status-badge">UP</span>
+        <h3 id="dw-id">RTR-CORE-01</h3>
+        <p id="dw-role" class="muted">Routeur cœur L3</p>
+      </div>
+      <button id="dw-close" class="btn btn-ghost" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="drawer__body">
+      <div class="dw-grid">
+        <div class="dw-metric"><span>Adresse IPv4</span><strong id="dw-ip">—</strong></div>
+        <div class="dw-metric"><span>Segment</span><strong id="dw-vlan">—</strong></div>
+        <div class="dw-metric"><span>Latence RTT</span><strong id="dw-lat">—</strong></div>
+        <div class="dw-metric"><span>Uptime 30 j</span><strong id="dw-up">—</strong></div>
+      </div>
+
+      <div class="dw-section">
+        <h4>Historique latence (12 derniers sondages ICMP)</h4>
+        <div id="dw-sparkline" class="spark-box"></div>
+      </div>
+
+      <div class="dw-section">
+        <h4>Diagnostic rapide CLI</h4>
+        <pre id="dw-cli" class="cli-box"></pre>
+        <div class="dw-actions">
+          <button id="dw-ping-btn" class="btn btn-primary" type="button">Lancer test ICMP simulé</button>
+        </div>
+        <pre id="dw-ping-out" class="cli-box cli-box--out" hidden></pre>
       </div>
     </div>
-    <div class="topbar__meta">
-      <span id="version-badge" class="pill">v1.0.0-starter</span>
-      <span id="last-sync" class="muted">Chargement...</span>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="kpi-grid" aria-label="Indicateurs cles">
-      <article class="kpi-card">
-        <span class="kpi-label">Disponibilite SLA</span>
-        <strong id="kpi-sla" class="kpi-value">-- %</strong>
-        <span class="kpi-sub">Objectif : &ge; 95,0 %</span>
-      </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Equipements actifs (UP)</span>
-        <strong id="kpi-up" class="kpi-value">-- / --</strong>
-        <span class="kpi-sub">Supervision ICMP / HTTP</span>
-      </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Latence moyenne</span>
-        <strong id="kpi-latency" class="kpi-value">-- ms</strong>
-        <span class="kpi-sub">Seuil alerte : 25 ms</span>
-      </article>
-      <article class="kpi-card kpi-card--alert">
-        <span class="kpi-label">Alertes critiques</span>
-        <strong id="kpi-alerts" class="kpi-value">--</strong>
-        <span class="kpi-sub">Hotes DOWN ou latence &gt; 25 ms</span>
-      </article>
-    </section>
-
-    <section class="toolbar" aria-label="Filtres de supervision">
-      <div class="filter-group">
-        <label for="status-filter">Statut :</label>
-        <select id="status-filter">
-          <option value="ALL">Tous les equipements</option>
-          <option value="UP">Actifs (UP)</option>
-          <option value="DEGRADED">Degrades (DEGRADED)</option>
-          <option value="DOWN">Hors ligne (DOWN)</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label for="search-input">Recherche :</label>
-        <input id="search-input" type="search" placeholder="Nom, IP ou VLAN..." />
-      </div>
-      <button id="refresh-btn" class="btn-primary" type="button">Actualiser</button>
-    </section>
-
-    <section class="panel" aria-label="Inventaire des equipements">
-      <div class="panel__header">
-        <h2>Inventaire des equipements supervises</h2>
-        <span id="host-count" class="muted">0 equipement affiche</span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Equipement</th>
-              <th>Role</th>
-              <th>Adresse IPv4</th>
-              <th>VLAN</th>
-              <th>Latence</th>
-              <th>Uptime 30j</th>
-              <th>Statut</th>
-            </tr>
-          </thead>
-          <tbody id="hosts-tbody">
-            <tr><td colspan="7" class="empty">Chargement de l'inventaire...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p>NetPulse Web · BTS CIEL Option IR · Lycee Polyvalent Jean Rostand (Villepinte)</p>
-  </footer>
+  </aside>
 
   <script type="module" src="src/js/dashboard.js"></script>
 </body>
