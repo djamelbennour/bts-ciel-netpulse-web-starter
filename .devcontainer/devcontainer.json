@@ -1,0 +1,42 @@
+{
+  "name": "BTS CIEL IR — NetPulse Web (Git + GitHub Codespaces)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.tabSize": 2,
+        "editor.formatOnSave": true,
+        "files.eol": "\n",
+        "git.autofetch": true,
+        "git.confirmSync": false,
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": [
+        "ritwickdey.LiveServer",
+        "mhutchie.git-graph",
+        "eamodio.gitlens",
+        "dbaeumer.vscode-eslint",
+        "streetsidesoftware.code-spell-checker",
+        "streetsidesoftware.code-spell-checker-french"
+      ]
+    }
+  },
+  "forwardPorts": [8080, 5500],
+  "portsAttributes": {
+    "8080": {
+      "label": "NetPulse Web (npm start)",
+      "onAutoForward": "openBrowser"
+    },
+    "5500": {
+      "label": "Live Server",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "bash scripts/check_env.sh && npm test",
+  "remoteUser": "node"
+}

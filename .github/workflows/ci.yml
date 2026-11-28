@@ -1,0 +1,71 @@
+name: CI-CD NetPulse Web (BTS CIEL)
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  quality-and-tests:
+    name: Qualite & Tests unitaires Node.js
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperation du depot (checkout)
+        uses: actions/checkout@v4
+
+      - name: Installation de Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verification de la structure et du JSON
+        run: |
+          test -f index.html
+          test -f src/css/style.css
+          test -f src/js/metrics.js
+          test -f src/js/dashboard.js
+          node -e "JSON.parse(require('fs').readFileSync('src/data/hosts.json', 'utf8')); console.log('JSON valide');"
+
+      - name: Verification syntaxique JavaScript (ESM)
+        run: |
+          node --check src/js/metrics.js
+          node --check src/js/dashboard.js
+          node --check scripts/serve.mjs
+
+      - name: Execution des tests unitaires (node:test)
+        run: npm test
+
+  deploy-pages:
+    name: Deploiement GitHub Pages (branche main)
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: quality-and-tests
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Recuperation du depot
+        uses: actions/checkout@v4
+
+      - name: Configuration de GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empaquetage de l'artefact statique
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploiement en production
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,22 @@
+{
+  "name": "netpulse-web-bts-ciel",
+  "version": "1.0.0",
+  "description": "NetPulse Web — Tableau de bord de supervision reseau (Fil rouge TP01-TP10 Git, GitHub & Codespaces — BTS CIEL IR)",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests",
+    "check:json": "node -e \"JSON.parse(require('fs').readFileSync('src/data/hosts.json','utf8')); console.log('hosts.json OK');\"",
+    "verify": "node scripts/verify_tp.mjs"
+  },
+  "keywords": [
+    "bts-ciel",
+    "git",
+    "github",
+    "codespaces",
+    "web",
+    "supervision"
+  ],
+  "author": "M. Bennour — BTS CIEL IR (Lycee Jean Rostand, Villepinte)",
+  "license": "MIT"
+}

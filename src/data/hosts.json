@@ -1,0 +1,74 @@
+[
+  {
+    "id": "RTR-CORE-01",
+    "role": "Routeur coeur L3",
+    "ip": "10.20.0.1",
+    "vlan": "VLAN 10 (Admin)",
+    "latencyMs": 1.2,
+    "uptimePct": 99.98,
+    "status": "UP"
+  },
+  {
+    "id": "FW-EDGE-01",
+    "role": "Pare-feu perimetrique",
+    "ip": "10.20.0.254",
+    "vlan": "VLAN 10 (Admin)",
+    "latencyMs": 2.4,
+    "uptimePct": 99.95,
+    "status": "UP"
+  },
+  {
+    "id": "SW-ACCESS-01",
+    "role": "Commutateur acces L2",
+    "ip": "10.20.10.11",
+    "vlan": "VLAN 20 (Postes)",
+    "latencyMs": 0.9,
+    "uptimePct": 99.90,
+    "status": "UP"
+  },
+  {
+    "id": "SW-DMZ-02",
+    "role": "Commutateur DMZ",
+    "ip": "10.20.50.2",
+    "vlan": "VLAN 50 (DMZ)",
+    "latencyMs": 1.8,
+    "uptimePct": 99.85,
+    "status": "UP"
+  },
+  {
+    "id": "SRV-WEB-01",
+    "role": "Serveur Web Nginx",
+    "ip": "10.20.50.10",
+    "vlan": "VLAN 50 (DMZ)",
+    "latencyMs": 6.5,
+    "uptimePct": 99.72,
+    "status": "UP"
+  },
+  {
+    "id": "SRV-DNS-01",
+    "role": "Serveur DNS interne",
+    "ip": "10.20.10.53",
+    "vlan": "VLAN 10 (Admin)",
+    "latencyMs": 3.1,
+    "uptimePct": 99.99,
+    "status": "UP"
+  },
+  {
+    "id": "SRV-DB-01",
+    "role": "Base PostgreSQL",
+    "ip": "10.20.30.20",
+    "vlan": "VLAN 30 (Data)",
+    "latencyMs": 31.4,
+    "uptimePct": 98.40,
+    "status": "DEGRADED"
+  },
+  {
+    "id": "AP-WIFI-03",
+    "role": "Borne Wi-Fi Atelier",
+    "ip": "10.20.40.13",
+    "vlan": "VLAN 40 (Wi-Fi)",
+    "latencyMs": null,
+    "uptimePct": 91.20,
+    "status": "DOWN"
+  }
+]

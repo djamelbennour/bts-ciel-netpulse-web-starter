@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetPulse Web — Supervision Reseau (BTS CIEL)</title>
+  <link rel="stylesheet" href="src/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="badge-dot" aria-hidden="true"></span>
+      <div>
+        <h1>NetPulse Web</h1>
+        <p class="subtitle">Supervision d'infrastructure IP — Projet Fil Rouge BTS CIEL IR</p>
+      </div>
+    </div>
+    <div class="topbar__meta">
+      <span id="version-badge" class="pill">v1.0.0-starter</span>
+      <span id="last-sync" class="muted">Chargement...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Indicateurs cles">
+      <article class="kpi-card">
+        <span class="kpi-label">Disponibilite SLA</span>
+        <strong id="kpi-sla" class="kpi-value">-- %</strong>
+        <span class="kpi-sub">Objectif : &ge; 95,0 %</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Equipements actifs (UP)</span>
+        <strong id="kpi-up" class="kpi-value">-- / --</strong>
+        <span class="kpi-sub">Supervision ICMP / HTTP</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Latence moyenne</span>
+        <strong id="kpi-latency" class="kpi-value">-- ms</strong>
+        <span class="kpi-sub">Seuil alerte : 25 ms</span>
+      </article>
+      <article class="kpi-card kpi-card--alert">
+        <span class="kpi-label">Alertes critiques</span>
+        <strong id="kpi-alerts" class="kpi-value">--</strong>
+        <span class="kpi-sub">Hotes DOWN ou latence &gt; 25 ms</span>
+      </article>
+    </section>
+
+    <section class="toolbar" aria-label="Filtres de supervision">
+      <div class="filter-group">
+        <label for="status-filter">Statut :</label>
+        <select id="status-filter">
+          <option value="ALL">Tous les equipements</option>
+          <option value="UP">Actifs (UP)</option>
+          <option value="DEGRADED">Degrades (DEGRADED)</option>
+          <option value="DOWN">Hors ligne (DOWN)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="search-input">Recherche :</label>
+        <input id="search-input" type="search" placeholder="Nom, IP ou VLAN..." />
+      </div>
+      <button id="refresh-btn" class="btn-primary" type="button">Actualiser</button>
+    </section>
+
+    <section class="panel" aria-label="Inventaire des equipements">
+      <div class="panel__header">
+        <h2>Inventaire des equipements supervises</h2>
+        <span id="host-count" class="muted">0 equipement affiche</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Equipement</th>
+              <th>Role</th>
+              <th>Adresse IPv4</th>
+              <th>VLAN</th>
+              <th>Latence</th>
+              <th>Uptime 30j</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="hosts-tbody">
+            <tr><td colspan="7" class="empty">Chargement de l'inventaire...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>NetPulse Web · BTS CIEL Option IR · Lycee Polyvalent Jean Rostand (Villepinte)</p>
+  </footer>
+
+  <script type="module" src="src/js/dashboard.js"></script>
+</body>
+</html>

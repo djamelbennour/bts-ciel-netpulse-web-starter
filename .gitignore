@@ -1,0 +1,24 @@
+# Dependances & caches
+node_modules/
+npm-debug.log*
+.npm/
+
+# Variables d'environnement & secrets (NE JAMAIS VERSIONNER)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Fichiers de build & couverture
+dist/
+build/
+coverage/
+*.log
+
+# Fichiers systeme & editeurs locaux
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+.vscode/settings.local.json
