@@ -45,6 +45,8 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -818,6 +820,8 @@ code {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.78rem;
   overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
   line-height: 1.5;
 }
 
